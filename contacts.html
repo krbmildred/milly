@@ -1,25 +1,319 @@
+<!DOCTYPE html>
 <html>
 <head>
-<title>Contacts</title>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILRED KERUBO|Contacts</title>
 
-   <h1>CONTACTS</h1>
-      <p>
+    <style>
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+		font-family: Arial, sans-serif;
+		background-color: #87CEEB;
+		color: #263238;
+		line-height: 1.6;
+	}
+
+	nav {
+		background-color: #17365d;
+		padding: 16px;
+		text-align: center;
+	}
+
+	nav a {
+		color: white;
+		text-decoration: none;
+		font-weight: bold;
+		margin: 5px 16px;
+	}
+
+	nav a:hover {
+		color: yellow;
+		text-decoration: underline;
+	}
+
+	.name-container {
+		overflow: hidden;
+		background-color: white;
+		padding: 10px;
+	}
+
+	.moving-name {
+		font-size: 48px;
+		font-weight: bold;
+		font-style: italic;
+		color: #17365d;
+		display: inline-block;
+		animation: moveName 8s linear infinite alternate;
+	}
+
+	@keyframes moveName {
+		from {
+			transform: translateX(0);
+		}
+
+		to {
+			transform: translateX(35%);
+		}
+	}
+
+	main {
+		max-width: 1000px;
+		margin: 24px auto;
+		padding: 0 20px;
+	}
+
+	section {
+		background-color: white;
+		padding: 30px;
+		margin: 20px 0;
+		border-radius: 8px;
+		box-shadow: 0 2px 10px #00000012;
+	}
+
+	h1, h2 {
+		color: #17365d;
+	}
+
+	h2 {
+		border-bottom: 2px solid #17365d;
+		padding-bottom: 8px;
+	}
+
+	/* Form & Inputs */
+	form label {
+		display: block;
+		font-weight: bold;
+		margin-top: 12px;
+		margin-bottom: 4px;
+		color: #17365d;
+	}
+
+	form input,
+	form textarea {
+		width: 100%;
+		padding: 10px 12px;
+		border: 1px solid #b0bec5;
+		border-radius: 6px;
+		font-family: inherit;
+		font-size: 15px;
+		color: #263238;
+		background-color: #fafbfd;
+	}
+
+	form input:focus,
+	form textarea:focus {
+		outline: none;
+		border-color: #17365d;
+		background-color: white;
+	}
+
+	form textarea {
+		min-height: 120px;
+		resize: vertical;
+	}
+
+	/* Send Button: Enabled (Green) vs. Disabled (Grey) */
+	#sendBtn {
+		margin-top: 16px;
+		padding: 12px 24px;
+		font-size: 16px;
+		font-weight: bold;
+		border: none;
+		border-radius: 6px;
+		background-color: #2e7d32; /* Green when enabled */
+		color: white;
+		cursor: pointer;
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+	}
+
+	#sendBtn:hover:not(:disabled) {
+		background-color: #1b5e20;
+	}
+
+	#sendBtn:disabled {
+		background-color: #b0bec5; /* Grey when disabled */
+		color: #eceff1;
+		cursor: not-allowed;
+		opacity: 0.85;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 18px;
+	}
+
+	th, td {
+		border: 1px solid green;
+		padding: 12px;
+		text-align: left;
+	}
+
+	th {
+		background-color: lightblue;
+	}
+
+	footer {
+		background-color: #17365d;
+		text-align: center;
+		padding: 18px;
+	}
+
+	footer p {
+		color: lime;
+		font-weight: bold;
+	}
+
+	@media (max-width: 600px) {
+		nav a {
+			display: inline-block;
+			margin: 5px;
+		}
+
+		.moving-name {
+			font-size: 30px;
+		}
+
+		#sendBtn {
+			width: 100%;
+		}
+
+		table {
+			font-size: 13px;
+		}
+
+		th, td {
+			padding: 6px;
+		}
+	}
+
+    </style>
+
+</head>
+
+<body>
+    <h1>CONTACTS</h1>
+    <p>
         <a href="index.html">Home</a>|
-        <a href="Personal experience.html">Personal experience</a>|
+        <a href="experience.html">Personal Experience</a>|
         <a href="contacts.html">Contacts</a>|
-        <a href="hobbies.html">Hobbies</a>
-      </p>
-	  <h2>My contacts information</h2>
-	  
-	  <p>
-	    Phone:254 745 827 258<br>
-		Email:<a href="mailto:krbmildred@gmail.com">Email me</a></br>
-		Location:Kisii,Kenya
-	  </p>
-	  
-	  
+        <a href="hobbies.html">Hobbies</a>|
+    </p>
+ur
+	<div class="name-container">
+        <div class="moving-name">
+            MILDRED KERUBO
+        </div>
+    </div>
+    <h1>Contact Information</h1>
+
+    <p>
+        📞 Phone:
+        <a href="tel:+254745827258">0745827258</a>
+    </p>
+
+    <p>
+        ✉ Email:
+        <a href="mailto:krbmildred@gmail.com">
+            krbmildred@gmail.com
+        </a>
+    </p>
+
+    <p>📍Location: Kenya</p>
+
+    <p>
+        <a href="mailto:krbmildred@gmail.com">
+            Email me
+        </a>
+    </p>
+
+    <hr>
+
+    <h2>Send Me a Message</h2>
+
+    <form id="contactForm"
+          action="mailto:krbmildred@gmail.com"
+          method="post"
+          enctype="text/plain">
+        <p>
+            <label>Enter your Name:</label><br>
+            <input type="text"
+                   id="nameInput"
+                   name="Name"
+                   placeholder="Enter your name"
+                   required>
+        </p>
+
+        <p>
+            <label>E-mail address:</label><br>
+            <input type="email"
+                   id="emailInput"
+                   name="Email"
+                   placeholder="Enter your email"
+                   required>
+        </p>
+
+        <p>
+            <label>Message Subject:</label><br>
+            <input type="text"
+                   id="subjectInput"
+                   name="Subject"
+                   placeholder="Enter message subject"
+                   required>
+        </p>
+
+        <p>
+            <label>Enter your message:</label><br>
+            <textarea id="messageInput"
+                      name="Message"
+                      rows="7"
+                      placeholder="Write your message here..."
+                      required></textarea>
+        </p>
+
+        <p>
+            <input type="checkbox"
+                   name="Copy"
+                   value="Yes">
+            E-mail a copy of this message to your own address.
+        </p>
+        <br><br>
+        <p>
+            <input type="submit" id="sendBtn" value="Send" disabled>
+        </p>
+    </form>
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const nameInput = document.getElementById("nameInput");
+        const emailInput = document.getElementById("emailInput");
+        const subjectInput = document.getElementById("subjectInput");
+        const messageInput = document.getElementById("messageInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        function validateForm() {
+            const nameFilled = nameInput.value.trim() !== "";
+            const emailFilled = emailInput.checkValidity() && emailInput.value.trim() !== "";
+            const subjectFilled = subjectInput.value.trim() !== "";
+            const messageFilled = messageInput.value.trim() !== "";
+
+            if (nameFilled && emailFilled && subjectFilled && messageFilled) {
+                sendBtn.disabled = false; // Turns button green and allows sending
+            } else {
+                sendBtn.disabled = true;  // Keeps button grey and blocks sending
+            }
+        }
+
+        // Check every time the user types or autofills
+        form.addEventListener("input", validateForm);
+        form.addEventListener("change", validateForm);
+    </script>
 
 </body>
 </html>
